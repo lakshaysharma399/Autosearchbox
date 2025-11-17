@@ -1,0 +1,35 @@
+.container{
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  width: 100%;
+  height: 100vh;
+}
+
+
+.input{
+  width: 400px;
+  margin-bottom: 10px;
+}
+
+
+.innerdiv{
+  width: 400px;
+ 
+}
+
+.innercont{
+  border: 1px solid black;
+}
+
+.suggestions{
+  padding: 2px;
+  cursor: pointer;
+
+}
+
+.suggestions:hover{
+  background-color: aliceblue;
+
+}

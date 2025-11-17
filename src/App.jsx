@@ -1,33 +1,73 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import reactLogo from './assets/react.svg'
 import viteLogo from '/vite.svg'
 import './App.css'
 
 function App() {
-  const [count, setCount] = useState(0)
+  const [data, setData] = useState([]);
+  const [input, setInput] = useState("");
+  const [storage, setStorage] = useState({});
+
+
+  useEffect(() => {
+
+   const timer = setTimeout(() => {
+
+      async function func(){
+        try{
+
+          if(storage[input]){
+            setData(storage[input]);
+            return;
+
+          }
+  
+          const res = await fetch(`https://dummyjson.com/recipes/search?q=${input}`);
+          const ans = await res.json();     
+          setData(ans.recipes);
+
+          setStorage((prev) => ({...prev, [input] : ans.recipes}));
+  
+        }catch(error){
+          console.log(error);
+        }
+      }
+
+      func();
+
+    }, 300);
+
+    return () => clearTimeout(timer);
+
+    
+
+  }, [input])
+
+
 
   return (
     <>
-      <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
+    <div className='container'>
+      <div className='innercont'>
+
+
+    <input className='input' type="text" onChange = {(e) => setInput(e.target.value)} value = {input}/>
+
+<div className='innerdiv'>
+  {data.map((item, index) => {
+
+   return <div className='suggestions' key={index}>{item.name}</div>
+
+})}
+</div>
+
       </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.jsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
+
+
+    </div>
+   
+     
+       
     </>
   )
 }
